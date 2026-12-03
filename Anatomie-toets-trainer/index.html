@@ -39,6 +39,12 @@ input[type=text]{font:inherit;width:100%;padding:9px;border:1px solid var(--bd);
 .flash{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.4rem;cursor:pointer;user-select:none}
 .bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
 .hide{display:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.gal figure{margin:0;cursor:pointer}.gal img{width:100%;display:block;border:1px solid var(--bd);border-radius:8px;background:#fff}
+.gal figcaption{font-size:.8rem;color:var(--mu);margin-top:2px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:9;padding:12px;flex-direction:column;gap:8px}
+#lb.hide{display:none}
+#lb img{max-width:100%;max-height:85vh;background:#fff;border-radius:6px}#lb span{color:#fff}
 </style>
 </head>
 <body>
@@ -88,6 +94,7 @@ input[type=text]{font:inherit;width:100%;padding:9px;border:1px solid var(--bd);
 </section>
 </div>
 
+<div id="lb" class="hide"><img alt=""><span></span></div>
 <script>
 // ---------- LEERSTOF ----------
 const STOF=[
@@ -117,6 +124,7 @@ const STOF=[
 ["M. sternocleidomastoideus",["Origo: sternum en clavicula. Insertie: processus mastoideus.","Hoofd fixum: elevatie schoudergordel.","Schoudergordel fixum, bilateraal: retroflexie hoofd en kin naar voren.","Unilateraal: lateroflexie naar de kant van de spier en laterorotatie naar de tegenoverliggende zijde."]]
 ]}];
 
+const IMG={"1": [["img/l1-06.jpg", "Het axiale skelet"], ["img/l1-07.jpg", "Het appendiculaire skelet"], ["img/l1-08.jpg", "Botten thorax (romp) voorzijde"], ["img/l1-09.jpg", "Wervelkolom"], ["img/l1-10.jpg", "Vorm van de wervelkolom"], ["img/l1-11.jpg", "Borstwervel"], ["img/l1-12.jpg", "Verschillen in de bouw van wervels"], ["img/l1-13.jpg", "Verbindingen in de wervelkolom"], ["img/l1-14.jpg", "Discus intervertebralis"], ["img/l1-15.jpg", "Functies discus intervertebralis"], ["img/l1-16.jpg", "Hernia nuclei pulposi (HNP)"], ["img/l1-17.jpg", "Articulationes intervertebralis"], ["img/l1-18.jpg", "Ligamenten"], ["img/l1-19.jpg", "Cervicale vertebrae"], ["img/l1-20.jpg", "Cervicale vertebrae"], ["img/l1-21.jpg", "Thoracale vertebrae"], ["img/l1-22.jpg", "Lumbale vertebrae"]], "2": [["img/l2-04.jpg", "Spieren van de romp"], ["img/l2-05.jpg", "CWK:"], ["img/l2-06.jpg", "m. erector spinae"], ["img/l2-07.jpg", "m. erector spinae"], ["img/l2-08.jpg", "Romp dorsaal"], ["img/l2-09.jpg", "(inter)spinale systeem"], ["img/l2-10.jpg", "m. erector spinae"], ["img/l2-11.jpg", "Romp dorsaal"], ["img/l2-12.jpg", "m.quadratus lumborum"], ["img/l2-13.jpg", "Spierspoeltjes,"], ["img/l2-14.jpg", "Punctum fixum - punctum mobilé"], ["img/l2-15.jpg", "Punctum fixum - punctum mobilé"], ["img/l2-16.jpg", "Spieren romp ventraal"], ["img/l2-17.jpg", "m.rectus abdominis"], ["img/l2-18.jpg", "m. obliquus externus abdominis"], ["img/l2-19.jpg", "Externus Internus"], ["img/l2-20.jpg", "m. transversus abdominis"]], "3": [["img/l3-03.jpg", "Botten schoudergordel"], ["img/l3-04.jpg", "Scapula schouderblad"], ["img/l3-05.jpg", "Scapula schouderblad"], ["img/l3-06.jpg", "Ventrale zijde rechter scapula"], ["img/l3-07.jpg", "Scapula Spieraanhechtingen"], ["img/l3-08.jpg", "Scapula spieren"], ["img/l3-09.jpg", "Scapula bewegingen"], ["img/l3-10.jpg", "Gewrichten schoudergordel"], ["img/l3-11.jpg", "AC-gewricht art. acromioclavicularis"], ["img/l3-12.jpg", "AC-gewricht art. acromioclavicularis"], ["img/l3-13.jpg", "SC-gewricht"], ["img/l3-14.jpg", "SC-gewricht"], ["img/l3-15.jpg", "SC-gewricht art. sternoclavicularis"], ["img/l3-16.jpg", "Ligamenten"], ["img/l3-17.jpg", "Ligamenten"], ["img/l3-18.jpg", "Spieren schoudergordel"], ["img/l3-19.jpg", "Spieren schoudergordel"], ["img/l3-20.jpg", "m.sternocleidomastoideus"]]};
 // ---------- KAARTEN [les, Latijn, Nederlands] ----------
 const KAART=[
 [1,"Clavicula","Sleutelbeen"],[1,"Sternum","Borstbeen"],[1,"Costa","Rib"],[1,"Scapula","Schouderblad"],[1,"Thoracale vertebra","Borstwervel"],
@@ -268,7 +276,9 @@ function show(v){['leren','kaarten','toets'].forEach(i=>$('#'+i).classList.toggl
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 
 // ---------- LEREN ----------
-$('#leren').innerHTML=STOF.map((l,i)=>`<details ${i==0?'open':''}><summary>${esc(l.t)}</summary>${l.s.map(([h,ps])=>`<h3>${esc(h)}</h3><ul>${ps.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`).join('')}</details>`).join('');
+$('#leren').innerHTML=STOF.map((l,i)=>`<details ${i==0?'open':''}><summary>${esc(l.t)}</summary>${l.s.map(([h,ps])=>`<h3>${esc(h)}</h3><ul>${ps.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`).join('')}<h3>Plaatjes uit de PowerPoint</h3><div class="gal">${IMG[i+1].map(([f,c])=>`<figure data-f="${f}" data-c="${esc(c)}"><img loading="lazy" src="${f}" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></details>`).join('');
+$$('.gal figure').forEach(f=>f.onclick=()=>{const b=$('#lb');b.querySelector('img').src=f.dataset.f;b.querySelector('span').textContent=f.dataset.c;b.classList.remove('hide')});
+$('#lb').onclick=()=>$('#lb').classList.add('hide');
 
 // ---------- KAARTEN ----------
 let deck=[],ci=0,flip=false;
