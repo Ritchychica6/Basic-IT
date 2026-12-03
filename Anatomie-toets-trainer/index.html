@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomie Toettrainer</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5b6570;--bd:#dde1e6;--ac:#0b6bcb;--acx:#fff;--ok:#1a7f37;--okb:#e6f4ea;--no:#c62828;--nob:#fdeaea}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171b;--card:#1d2127;--tx:#e8eaed;--mu:#9aa4af;--bd:#2f353d;--ac:#5aa5f0;--acx:#0b1520;--ok:#5ccf7c;--okb:#16301f;--no:#ff8a80;--nob:#3a1b1b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px}h2{font-size:1.2rem;margin:0 0 8px}
+.mu{color:var(--mu)}
+nav{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:8px;cursor:pointer}
+button.on,button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:10px 0;padding:4px 16px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+details h3{font-size:1rem;margin:14px 0 4px;color:var(--ac)}
+ul{margin:4px 0 10px;padding-left:20px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.row>div{flex:1;min-width:200px}
+label{display:block;margin:4px 0;cursor:pointer}
+fieldset{border:0;padding:0;margin:0 0 12px}
+legend{font-weight:600;margin-bottom:4px}
+.q{border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0;background:var(--card)}
+.q .tag{font-size:.8rem;color:var(--mu)}
+.q p{margin:4px 0 10px;font-weight:600}
+.opt{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
+.opt input{margin-right:8px}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.no{background:var(--nob);border-color:var(--no)}
+input[type=text]{font:inherit;width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.ex{margin-top:8px;font-size:.92rem;color:var(--mu)}
+.res{font-size:1.3rem;font-weight:700}
+.flash{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.4rem;cursor:pointer;user-select:none}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Anatomie Toettrainer</h1>
+<div class="mu">Periode 2, les 1 t/m 3. Romp, wervelkolom, rugspieren, buikspieren en schoudergordel. Niveau MBO 4.</div>
+<nav id="nav">
+<button data-v="leren" class="on">Leren</button>
+<button data-v="kaarten">Kaarten</button>
+<button data-v="toets">Toets maken</button>
+</nav>
+
+<section id="leren"></section>
+
+<section id="kaarten" class="hide">
+<div class="card">
+<div class="row">
+<div><label>Les <select id="fl"><option value="0">Alle lessen</option><option value="1">Les 1</option><option value="2">Les 2</option><option value="3">Les 3</option></select></label></div>
+<div><label>Richting <select id="fd"><option value="0">Latijn naar Nederlands</option><option value="1">Nederlands naar Latijn</option></select></label></div>
+</div>
+</div>
+<div class="card flash" id="fc"></div>
+<div class="mu" id="fn" style="text-align:center"></div>
+<nav style="justify-content:center"><button id="fp">Vorige</button><button id="fs">Schudden</button><button id="fx" class="pri">Volgende</button></nav>
+</section>
+
+<section id="toets" class="hide">
+<div id="setup" class="card">
+<h2>Stel je toets samen</h2>
+<div class="row">
+<div><fieldset><legend>Lessen</legend>
+<label><input type="checkbox" name="les" value="1" checked> Les 1 Botten en gewrichten romp en wervelkolom</label>
+<label><input type="checkbox" name="les" value="2" checked> Les 2 Spieren romp</label>
+<label><input type="checkbox" name="les" value="3" checked> Les 3 Schoudergordel</label></fieldset></div>
+<div><fieldset><legend>Niveau</legend>
+<label><input type="radio" name="niv" value="makkelijk"> Makkelijk (kennis en benamingen)</label>
+<label><input type="radio" name="niv" value="normaal" checked> Normaal (functies en verbanden)</label>
+<label><input type="radio" name="niv" value="moeilijk"> Moeilijk (toepassen en casussen)</label>
+<label><input type="radio" name="niv" value="gemengd"> Gemengd</label></fieldset>
+<fieldset><legend>Aantal vragen</legend>
+<select id="aant"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></fieldset></div>
+</div>
+<button class="pri" id="start">Start toets</button>
+<div class="mu" id="pool" style="margin-top:8px"></div>
+</div>
+<div id="test" class="hide"></div>
+</section>
+</div>
+
+<script>
+// ---------- LEERSTOF ----------
+const STOF=[
+{t:"Les 1 Botten en gewrichten van romp en wervelkolom",s:[
+["Skelet",["Axiaal skelet: 80 beenderen rond de lichaamsas. Schedel, borstbeen, ribben, wervelkolom en sacrum.","Appendiculair skelet: 126 beenderen. Schoudergordel, bekkengordel en de ledematen.","Het axiale skelet beschermt de orgaanstelsels."]],
+["Botten van de thorax",["Clavicula = sleutelbeen. Sternum = borstbeen. Costa = rib. Scapula = schouderblad. Thoracale vertebra = borstwervel.","Ware ribben: 1 t/m 7. Direct verbonden met het borstbeen.","Valse ribben: 8, 9, 10. Verbonden via ribkraakbeen.","Zwevende ribben: 11 en 12. Niet met het borstbeen verbonden."]],
+["Wervelkolom (columna vertebralis)",["Ca 34 wervels: 7 cervicaal, 12 thoracaal, 5 lumbaal, os sacrum (4-5, groeit vast), os coccygis (5).","Krommingen in het sagittale vlak: cervicale lordose, thoracale kyfose, lumbale lordose, sacrale kyfose.","Frontaal vlak: geen krommingen. Een S- of C-bocht heet scoliose.","CWK is het meest beweeglijke deel. ThWK is het minst beweeglijke deel."]],
+["Bouw van een wervel",["Corpus vertebrae = wervellichaam.","Foramen vertebrale = wervelgat.","Arcus vertebrae = wervelboog.","Processus transversus = dwarsuitsteeksel. Processus spinosus = doornuitsteeksel. Processus articularis = gewrichtsvlakje.","Cervicaal: gevorkte processus spinosus (behalve C1 en C7), groter wervelgat, kleiner wervellichaam, foramen transversarium (arteria vertebralis).","Thoracaal: 4 extra gewrichtsvlakjes voor de ribben."]],
+["Verbindingen tussen wervels",["Drie verbindingen: tussenwervelschijf (discus intervertebralis), gewrichten (articulationes intervertebrales) en ligamenten.","Nucleus pulposus: kern van geleiachtige massa. Zuigt vloeistof aan (turgor) en zorgt voor drukopbouw.","Anulus fibrosus: sterke bindweefselring. Biedt weerstand aan trekkrachten.","Functies discus: schokdemping, gelijkmatige drukverdeling, bewegingen mogelijk maken, vorm van de wervelkolom behouden.","Geen discus tussen achterhoofd en C1 en tussen C1 en C2.","HNP (hernia): de nucleus pulposus wordt naar buiten geperst en drukt op ruggenmerg of zenuwwortel. Kan uitval geven.","Facetgewrichten zijn synoviale gewrichtjes. De stand van de vlakjes bepaalt de bewegingsmogelijkheid.","Ligamenten: propriocepsie (belangrijkste functie), begrenzen van bewegingen, lig. flavum houdt het wervelkanaal glad door elasticiteit."]],
+["Cervicale, thoracale en lumbale wervels (verdieping)",["C1 (atlas): geen processus spinosus. C2 (draaier): dens. C7: vertebra prominens.","Ja knikken: os occipitale en atlas. Nee schudden: atlas en draaier.","Thoracaal: processus spinosi overlappen dakpansgewijs. Anteflexie en retroflexie beperkt. Rotatie en lateroflexie goed.","Lumbaal: vierkante vorm, horizontale processus spinosi, nauw wervelgat, twee extra processi articularis. Goede ante- en retroflexie, beperkte lateroflexie, bijna geen rotatie.","Sacrale wervels bewegen niet en groeien aan elkaar."]],
+["Toetsing",["Twee toetsen per periode. Gemiddelde is het cijfer voor periode 2.","Gemiddelde van periode 1 en 2 moet 5,5 of hoger zijn."]]
+]},
+{t:"Les 2 Spieren van de romp",s:[
+["Bewegingen van de romp",["Retroflexie, anteflexie, laterorotatie, lateroflexie.","CWK: grootste bewegingsuitslagen.","ThWK: matige ante- en retroflexie, goede lateroflexie, redelijke tot goede rotatie.","LWK: goede ante- en retroflexie, geringe tot redelijke lateroflexie, nauwelijks tot geen rotatie.","Core stability: samenwerking van m. iliopsoas, buikspieren, bilspieren en diepe rugspieren. Geeft stabiliteit en flexibiliteit."]],
+["M. erector spinae",["3 delen: m. iliocostalis (buitenste), m. longissimus (middelste), m. spinalis (binnenste, diep).","Origo: sacrum en crista iliaca tot op het achterhoofd. Insertie: processus spinosus en transversus van de wervels en de ribben.","Bilateraal: extensie en retroflexie van de wervelkolom. Op het bekken: anteversie.","Unilateraal: lateroflexie en laterorotatie.","Altijd: stabilisatie van wervelkolom en romp."]],
+["Diepe systemen van de erector spinae",["(Inter)spinaal systeem: trekt processi spinosi naar elkaar. Beweging: retroflexie.","Transversaal systeem: trekt processi transversi naar elkaar (unilateraal). Beweging: lateroflexie.","Transversospinaal systeem: trekt processi diagonaal naar elkaar. Beweging: laterorotatie.","Bij deze systemen ligt de origo lager dan de insertie. De insertie beweegt naar de origo toe."]],
+["M. quadratus lumborum",["Origo: crista iliaca. Insertie: costa XII en processus transversus L1 t/m L5.","Functies: stabilisatie, retroflexie lumbale wervelkolom (bilateraal), lateroflexie lumbale wervelkolom (unilateraal).","Bevat zeer veel proprioreceptoren."]],
+["Proprioreceptoren",["Spierspoeltjes, Golgi-peeslichaampjes, lichaampjes van Pacini.","Geven het CZS informatie over stand en verandering van het bewegingsapparaat en de snelheid ervan.","Gevoelig voor rek, spanning en druk."]],
+["Punctum fixum en punctum mobile",["Punctum fixum: het bot dat NIET beweegt tijdens contractie.","Punctum mobile: het bot dat WEL beweegt.","Voorbeeld lateroflexie hoofd: mobile = hoofd en CWK, fixum = schoudergordel.","Voorbeeld elevatie schoudergordel: mobile = schoudergordel, fixum = hoofd en CWK."]],
+["Buikspieren",["Van oppervlakkig naar diep: m. rectus abdominis, m. obliquus externus abdominis, m. obliquus internus abdominis, m. transversus abdominis.","Rectus: origo processus xiphoideus en kraakbeen rib 5 en 6. Insertie bovenrand os pubis. Bekken fixum: anteflexie romp. Romp fixum: retroversie bekken.","Obliqui: bilateraal anteflexie. Unilateraal lateroflexie.","Laterorotatie naar links: linker internus en rechter externus. Naar rechts: rechter internus en linker externus.","Internus trekt de romp naar de homolaterale zijde. Externus naar de heterolaterale zijde.","Transversus: horizontaal verloop. GEEN bewegingsfunctie. Verhoogt de buikdruk, helpt bij uitademing, ondersteunt de ingewanden. Insertie linea alba. Origo onderste 6 ribben, fascia thoracolumbalis, crista iliaca, lig. inguinale."]]
+]},
+{t:"Les 3 Schoudergordel",s:[
+["Botten",["Clavicula, scapula, humerus en sternum.","Scapula: acromion, cavitas glenoidalis (kom van het schoudergewricht), margo lateralis, margo medialis, processus coracoideus, spina scapulae, angulus superior, angulus inferior."]],
+["Bewegingen van de scapula",["Elevatie (omhoog) en depressie (omlaag).","Protractie (naar voren) en retractie (naar achteren).","Mediorotatie en laterorotatie."]],
+["Gewrichten",["De romp-arm verbinding heeft 3 gewrichten: AC-gewricht, SC-gewricht en art. humeri.","AC-gewricht (art. acromioclavicularis): acromion en clavicula. Plat gewricht (art. plana). Sterke ligamenten. Minder beweeglijk. Draagt gewicht van schouder en arm.","SC-gewricht (art. sternoclavicularis): sternum en clavicula. Zadelvormig. Beweegt als functioneel kogelgewricht.","Beweging SC: protractie, retractie, elevatie, depressie en rotatie om de lengteas.","AC en SC bewegen altijd samen.","Discus articularis in het SC-gewricht: heft incongruentie op en maakt grotere beweeglijkheid van de clavicula mogelijk.","Ligamenten: stabiliteit van het AC-gewricht en helpen lasten dragen als de arm naar beneden hangt."]],
+["Spieren van de schoudergordel",["m. levator scapulae, m. rhomboideus minor, m. rhomboideus major, m. supraspinatus, m. infraspinatus, m. teres minor, m. teres major, m. serratus anterior, m. trapezius, m. deltoideus, m. triceps brachii.","Origo en insertie van deze spieren worden niet gevraagd in de toets. Functies wel.","Herhaal de PowerPoint Alle spieren schoudergordel en bovenste extremiteit in Teams."]],
+["M. sternocleidomastoideus",["Origo: sternum en clavicula. Insertie: processus mastoideus.","Hoofd fixum: elevatie schoudergordel.","Schoudergordel fixum, bilateraal: retroflexie hoofd en kin naar voren.","Unilateraal: lateroflexie naar de kant van de spier en laterorotatie naar de tegenoverliggende zijde."]]
+]}];
+
+// ---------- KAARTEN [les, Latijn, Nederlands] ----------
+const KAART=[
+[1,"Clavicula","Sleutelbeen"],[1,"Sternum","Borstbeen"],[1,"Costa","Rib"],[1,"Scapula","Schouderblad"],[1,"Thoracale vertebra","Borstwervel"],
+[1,"Columna vertebralis","Wervelkolom"],[1,"Corpus vertebrae","Wervellichaam"],[1,"Foramen vertebrale","Wervelgat"],[1,"Arcus vertebrae","Wervelboog"],
+[1,"Processus transversus","Dwarsuitsteeksel"],[1,"Processus spinosus","Doornuitsteeksel"],[1,"Processus articularis","Gewrichtsvlakje"],
+[1,"Discus intervertebralis","Tussenwervelschijf"],[1,"Nucleus pulposus","Kern van de tussenwervelschijf"],[1,"Anulus fibrosus","Bindweefselring van de tussenwervelschijf"],
+[1,"Lig. flavum","Gele band, houdt wervelkanaal glad"],[1,"Atlas (C1)","Eerste halswervel, geen processus spinosus"],[1,"Draaier (C2)","Tweede halswervel met dens"],
+[1,"Vertebra prominens","C7"],[1,"Os sacrum","Heiligbeen"],[1,"Os coccygis","Stuitbeen"],[1,"Scoliose","S- of C-bocht in het frontale vlak"],
+[1,"Hernia nuclei pulposi (HNP)","Doorgeperste nucleus pulposus"],[1,"CWK","Halswervelkolom"],
+[2,"Anteflexie","Voorwaarts buigen"],[2,"Retroflexie","Achterwaarts buigen"],[2,"Lateroflexie","Zijwaarts buigen"],[2,"Laterorotatie","Draaien om de lengteas"],
+[2,"M. erector spinae","Rugstrekker"],[2,"M. iliocostalis","Buitenste deel van de erector spinae"],[2,"M. longissimus","Middelste deel van de erector spinae"],[2,"M. spinalis","Binnenste deel van de erector spinae"],
+[2,"M. quadratus lumborum","Vierkante lendenspier"],[2,"M. rectus abdominis","Rechte buikspier"],[2,"M. obliquus externus abdominis","Uitwendige schuine buikspier"],
+[2,"M. obliquus internus abdominis","Inwendige schuine buikspier"],[2,"M. transversus abdominis","Dwarse buikspier"],[2,"Punctum fixum","Bot dat niet beweegt"],[2,"Punctum mobile","Bot dat wel beweegt"],
+[2,"Linea alba","Witte lijn, insertie van de transversus"],
+[3,"Acromion","Schouderhoogte"],[3,"Cavitas glenoidalis","Kom van het schoudergewricht"],[3,"Processus coracoideus","Hoekige uitsteeksel van het schouderblad"],[3,"Spina scapulae","Schouderbladkam"],
+[3,"Angulus inferior","Onderste punt van het schouderblad"],[3,"Margo medialis","Binnenrand van het schouderblad"],[3,"Elevatie","Omhoog"],[3,"Depressie","Omlaag"],[3,"Protractie","Naar voren"],[3,"Retractie","Naar achteren"],
+[3,"AC-gewricht","Art. acromioclavicularis"],[3,"SC-gewricht","Art. sternoclavicularis"],[3,"Art. humeri","Schoudergewricht"],[3,"Discus articularis","Bindweefselschijfje in het SC-gewricht"],
+[3,"M. sternocleidomastoideus","Kopdraaier"],[3,"M. trapezius","Monnikskapspier"],[3,"M. levator scapulae","Schouderbladheffer"],[3,"M. serratus anterior","Voorste zaagspier"],[3,"M. deltoideus","Deltaspier"],
+];
+
+// ---------- VRAGEN ----------
+// mc(les,niveau,vraag,juist,[fout1,fout2,fout3],uitleg)
+// op(les,niveau,vraag,[geaccepteerde antwoorden],uitleg)
+const V=[];
+const mc=(l,n,q,a,w,e)=>V.push({l,n,q,a,w,e,t:'mc'});
+const op=(l,n,q,a,e)=>V.push({l,n,q,a,e,t:'op'});
+
+// LES 1 makkelijk
+mc(1,'makkelijk','Hoeveel beenderen heeft het axiale skelet?','80',['126','206','34'],'Axiaal 80, appendiculair 126.');
+mc(1,'makkelijk','Wat is de Nederlandse naam van clavicula?','Sleutelbeen',['Schouderblad','Borstbeen','Rib'],'Clavicula is het sleutelbeen.');
+mc(1,'makkelijk','Welke ribben zijn de ware ribben?','Rib 1 t/m 7',['Rib 1 t/m 5','Rib 8 t/m 10','Rib 11 en 12'],'Ware ribben zitten direct aan het sternum.');
+mc(1,'makkelijk','Welke ribben zijn de zwevende ribben?','Rib 11 en 12',['Rib 8 t/m 10','Rib 1 en 2','Rib 7 en 8'],'Zwevende ribben hebben geen verbinding met het sternum.');
+mc(1,'makkelijk','Hoeveel cervicale wervels heeft een mens?','7',['5','12','4'],'7 cervicaal, 12 thoracaal, 5 lumbaal.');
+mc(1,'makkelijk','Hoeveel thoracale wervels heeft een mens?','12',['7','5','10'],'12 borstwervels, Th1 t/m Th12.');
+mc(1,'makkelijk','Hoe heet een S- of C-bocht in het frontale vlak?','Scoliose',['Kyfose','Lordose','Hernia'],'Scoliose is een afwijking in het frontale vlak.');
+mc(1,'makkelijk','Welk deel van de wervelkolom is het meest beweeglijk?','CWK',['ThWK','LWK','Sacrum'],'De halswervelkolom beweegt het meest.');
+mc(1,'makkelijk','Wat is het foramen vertebrale?','Wervelgat',['Wervelboog','Wervellichaam','Doornuitsteeksel'],'Door het wervelgat loopt het ruggenmerg.');
+mc(1,'makkelijk','Wat is de processus spinosus?','Doornuitsteeksel',['Dwarsuitsteeksel','Gewrichtsvlakje','Wervelboog'],'Spinosus = doorn.');
+mc(1,'makkelijk','Welke kromming van de wervelkolom is een thoracale kromming?','Kyfose',['Lordose','Scoliose','Hernia'],'Thoracaal en sacraal: kyfose. Cervicaal en lumbaal: lordose.');
+op(1,'makkelijk','Vul in: de tweede halswervel (C2) heet de ... en heeft een dens.',['draaier','axis'],'C2 is de draaier met de dens.');
+// LES 1 normaal
+mc(1,'normaal','Wat is de functie van de nucleus pulposus?','Vloeistof aanzuigen en druk opbouwen',['Weerstand bieden aan trekkrachten','Bewegingen begrenzen','Spieren aanhechten'],'De nucleus zuigt vloeistof aan (turgor). De anulus biedt weerstand aan trekkrachten.');
+mc(1,'normaal','Wat is de functie van de anulus fibrosus?','Weerstand bieden aan trekkrachten',['Vloeistof aanzuigen','Het ruggenmerg beschermen','Proprioceptie'],'De anulus is een sterke bindweefselring.');
+mc(1,'normaal','Wat is een kenmerk van een cervicale wervel?','Foramen transversarium',['Vier extra gewrichtsvlakjes voor ribben','Vierkant corpus','Horizontale processus spinosus'],'Door het foramen transversarium loopt de arteria vertebralis.');
+mc(1,'normaal','Wat is een kenmerk van een thoracale wervel?','Vier extra gewrichtsvlakjes voor de ribben',['Foramen transversarium','Gevorkte processus spinosus','Groot wervelgat'],'De ribben articuleren met deze extra vlakjes.');
+mc(1,'normaal','Wat is de belangrijkste functie van de ligamenten van de wervelkolom?','Propriocepsis',['Schokdemping','Vloeistof opnemen','Spierkracht leveren'],'Receptoren in de ligamenten geven informatie over houding en beweging.');
+mc(1,'normaal','Wat is de functie van het lig. flavum?','Het wervelkanaal glad houden door elasticiteit',['Schokdemping','De dens fixeren','Rotatie vergroten'],'Het lig. flavum is elastisch.');
+mc(1,'normaal','Tussen welke wervels ligt geen discus intervertebralis?','Achterhoofd en C1, en C1 en C2',['C2 en C3','L5 en sacrum','Th1 en Th2'],'Daar zitten geen tussenwervelschijven.');
+mc(1,'normaal','Welke bewegingen maak je tussen het achterhoofd en de atlas?','Ja knikken',['Nee schudden','Zijwaarts buigen alleen','Geen enkele beweging'],'Nee schudden gebeurt tussen atlas en draaier.');
+mc(1,'normaal','Welk deel van de wervelkolom heeft nauwelijks rotatie?','LWK',['CWK','ThWK','Atlas'],'Door de sagittale gewrichtsvlakjes in de lumbale wervelkolom.');
+mc(1,'normaal','Welke verbindingen houden de wervels bij elkaar?','Discus, facetgewrichten en ligamenten',['Alleen discus','Alleen spieren','Discus en pezen'],'Drie verbindingen.');
+mc(1,'normaal','Welk type gewricht is een facetgewricht?','Synoviaal gewricht',['Kraakbeenverbinding','Bindweefselverbinding','Beenverbinding'],'Synoviale gewrichtjes tussen de gewrichtsvlakjes.');
+op(1,'normaal','Hoe heet de breuk of scheur van de discus waarbij de kern naar buiten komt? (afkorting of naam)',['hnp','hernia','hernia nuclei pulposi'],'HNP: hernia nuclei pulposi.');
+// LES 1 moeilijk
+mc(1,'moeilijk','Iemand heeft pijn en uitval in het been. De MRI toont dat de nucleus pulposus is doorgebroken en op een zenuwwortel drukt. Wat is de diagnose?','HNP',['Scoliose','Lordose','Spondylose'],'Een hernia nuclei pulposi drukt op ruggenmerg of zenuwwortel.');
+mc(1,'moeilijk','Waarom is de ThWK het minst beweeglijk?','De borstkas en de overlappende processus spinosi beperken de beweging',['Er zijn geen discussen','De wervels zijn vergroeid','Er zijn geen ligamenten'],'Ribben en dakpansgewijs overlappende processi spinosi beperken ante- en retroflexie.');
+mc(1,'moeilijk','Waarom is de lateroflexie in de LWK beperkt?','De gewrichtsvlakjes staan sagittaal',['De wervels zijn vergroeid','Er zitten ribben aan','Er is geen discus'],'De stand van de gewrichtsvlakjes bepaalt de bewegingsmogelijkheid.');
+mc(1,'moeilijk','Welke combinatie bij het wervelkolomprofiel in het sagittale vlak klopt van boven naar beneden?','Cervicale lordose, thoracale kyfose, lumbale lordose, sacrale kyfose',['Cervicale kyfose, thoracale lordose, lumbale kyfose, sacrale lordose','Cervicale lordose, thoracale lordose, lumbale kyfose, sacrale kyfose','Alle vier kyfose'],'Lordose = holle rug (naar ventraal bol), kyfose = bolle rug.');
+mc(1,'moeilijk','Een patiënt kan het hoofd niet meer naar links en rechts draaien (nee schudden), terwijl ja knikken goed gaat. Welke wervels zijn het meest verdacht?','C1 en C2',['C7 en Th1','Occiput en C1','L4 en L5'],'Nee schudden gebeurt tussen atlas en draaier.');
+mc(1,'moeilijk','Wat gebeurt er met de drukopbouw in een discus als de nucleus pulposus minder vloeistof kan aanzuigen?','Schokdemping en drukverdeling nemen af',['De anulus neemt het volledig over','De wervels groeien vast','Het lig. flavum rekt uit'],'Turgor van de nucleus zorgt voor drukopbouw en drukverdeling.');
+mc(1,'moeilijk','Welke uitspraak over de anulus fibrosus is juist?','Verbindt met ligamenten voor en achter en weerstaat spanning bij flexie, extensie, torsie en compressie',['Bevat de geleiachtige kern','Ligt tussen C1 en C2','Is een synoviaal gewricht'],'De anulus gaat in tegen spanningskrachten.');
+mc(1,'moeilijk','Een ribbenregio heeft pijn bij diep inademen. Welk kenmerk van de thoracale wervel verklaart dat de ribben daar articuleren?','Vier extra gewrichtsvlakjes per wervel',['Foramen transversarium','Vierkant corpus','Gevorkte processus spinosus'],'Elke thoracale wervel heeft extra vlakjes voor de ribben.');
+mc(1,'moeilijk','Hoeveel wervels zijn er in het cervicale, thoracale en lumbale deel samen?','24',['12','26','34'],'7 + 12 + 5 = 24. De overige wervels vormen sacrum en coccyx.');
+op(1,'moeilijk','Welke wervel heet vertebra prominens? (C-nummer)',['c7','c 7'],'C7 heeft de langste processus spinosus.');
+mc(1,'moeilijk','Wat is functioneel het gevolg van het ontbreken van een discus bij C1 en C2?','Er is meer rotatie mogelijk tussen atlas en draaier',['De halswervelkolom is stijver','Er is geen kyfose','Er is geen foramen vertebrale'],'Zonder discus draait de atlas rond de dens van C2.');
+
+// LES 2 makkelijk
+mc(2,'makkelijk','Wat is de Nederlandse naam voor lateroflexie?','Zijwaarts buigen',['Voorwaarts buigen','Achterwaarts buigen','Draaien'],'Latero = zijwaarts.');
+mc(2,'makkelijk','Uit hoeveel delen bestaat de m. erector spinae?','3',['2','4','5'],'Iliocostalis, longissimus, spinalis.');
+mc(2,'makkelijk','Welk deel van de erector spinae ligt het meest binnen?','M. spinalis',['M. iliocostalis','M. longissimus','M. quadratus lumborum'],'Spinalis is het binnenste, diepe deel.');
+mc(2,'makkelijk','Welke buikspier is de oppervlakkigste?','M. rectus abdominis',['M. transversus abdominis','M. obliquus internus abdominis','M. quadratus lumborum'],'Van oppervlakkig naar diep: rectus, externus, internus, transversus.');
+mc(2,'makkelijk','Hoeveel buikspieren zijn er in deze les?','4',['2','3','5'],'Rectus, obliquus externus, obliquus internus, transversus.');
+mc(2,'makkelijk','Welke buikspier ligt het diepst?','M. transversus abdominis',['M. rectus abdominis','M. obliquus externus abdominis','M. obliquus internus abdominis'],'Transversus is de diepste.');
+mc(2,'makkelijk','Wat doet de erector spinae bilateraal?','Extensie van de wervelkolom',['Lateroflexie','Anteflexie','Laterorotatie'],'Bilateraal: extensie en retroflexie.');
+mc(2,'makkelijk','Wat is het punctum fixum?','Het bot dat niet beweegt tijdens de contractie',['Het bot dat wel beweegt','De pees','De spierbuik'],'Fixum = vast. Mobile = beweegt.');
+mc(2,'makkelijk','Wat is de insertie van de m. transversus abdominis?','Linea alba',['Os pubis','Costa XII','Processus xiphoideus'],'De spier loopt naar de linea alba.');
+mc(2,'makkelijk','Welke receptoren horen bij proprioceptie?','Spierspoeltjes, Golgi-peeslichaampjes en lichaampjes van Pacini',['Smaakpapillen','Fotoreceptoren','Haarcellen'],'Drie typen proprioreceptoren.');
+op(2,'makkelijk','Hoe heet de beweging van de wervelkolom naar achteren? (Latijnse term)',['retroflexie'],'Retroflexie is achterwaarts buigen.');
+// LES 2 normaal
+mc(2,'normaal','Welk systeem van de erector spinae geeft retroflexie?','Het (inter)spinale systeem',['Het transversale systeem','Het transversospinale systeem','Het sacrale systeem'],'De processi spinosi gaan naar elkaar toe.');
+mc(2,'normaal','Welk systeem geeft lateroflexie (unilateraal)?','Het transversale systeem',['Het spinale systeem','Het transversospinale systeem','Het sacrale systeem'],'Processi transversi gaan naar elkaar toe.');
+mc(2,'normaal','Welk systeem geeft laterorotatie?','Het transversospinale systeem',['Het spinale systeem','Het transversale systeem','Het interspinale systeem'],'De processi gaan diagonaal naar elkaar toe.');
+mc(2,'normaal','Welke functie heeft de m. transversus abdominis?','Buikdruk verhogen, geen bewegingsfunctie',['Anteflexie van de romp','Laterorotatie','Retroflexie'],'Hij helpt bij uitademing en ondersteunt de ingewanden.');
+mc(2,'normaal','Wat is de origo van de m. quadratus lumborum?','Crista iliaca',['Costa XII','Processus xiphoideus','Os pubis'],'Insertie: costa XII en processus transversus L1 t/m L5.');
+mc(2,'normaal','Welke functie heeft de m. rectus abdominis bij punctum fixum op het bekken?','Anteflexie van de romp',['Retroversie van het bekken','Lateroflexie','Retroflexie'],'Romp fixum: retroversie bekken.');
+mc(2,'normaal','Welke functie heeft de m. rectus abdominis bij punctum fixum op de romp?','Retroversie van het bekken',['Anteflexie van de romp','Laterorotatie','Anteversie van het bekken'],'Het bekken is dan mobile.');
+mc(2,'normaal','Welke bewegingen maken de obliqui unilateraal?','Lateroflexie',['Alleen anteflexie','Retroflexie','Geen beweging'],'Bilateraal: anteflexie. Unilateraal: lateroflexie en rotatie.');
+mc(2,'normaal','Wat doet de erector spinae op het bekken bij bilaterale contractie?','Anteversie',['Retroversie','Rotatie','Niets'],'Het bekken kantelt naar voren.');
+mc(2,'normaal','Wat is core stability?','Samenwerking van iliopsoas, buikspieren, bilspieren en diepe rugspieren',['Alleen sterke buikspieren','Alleen rugspieren','Kracht van de armen'],'Het geeft stabiliteit en flexibiliteit.');
+mc(2,'normaal','Wat is de origo van de m. rectus abdominis?','Processus xiphoideus en kraakbeen van rib 5 en 6',['Crista iliaca','Os pubis','Linea alba'],'Insertie: bovenrand os pubis.');
+op(2,'normaal','Welke buikspier heeft GEEN bewegingsfunctie? (Latijnse naam, zonder m.)',['transversus abdominis','transversus','m. transversus abdominis'],'Transversus verhoogt alleen de buikdruk.');
+// LES 2 moeilijk
+mc(2,'moeilijk','Je draait je romp naar links met de linker obliquus internus. Welke spier werkt samen voor laterorotatie naar links?','Rechter obliquus externus',['Linker obliquus externus','Rechter obliquus internus','Linker transversus'],'Laterorotatie links: linker internus en rechter externus.');
+mc(2,'moeilijk','Wat is de beweging van de romp naar rechts met de rechter obliquus internus en linker externus?','Laterorotatie naar rechts',['Laterorotatie naar links','Lateroflexie naar links','Retroflexie'],'Rechter internus en linker externus geven laterorotatie rechts.');
+mc(2,'moeilijk','Een sporter hangt aan een rekstok en trekt de knieën naar de borst. Het bekken is mobile. Welke buikspier-actie hoort hierbij?','Retroversie van het bekken door de m. rectus abdominis',['Anteversie door de erector spinae','Lateroflexie door de transversus','Laterorotatie door de iliocostalis'],'Romp fixum, bekken mobile: retroversie.');
+mc(2,'moeilijk','Een zwangere vrouw heeft een holle rug. Welke bekkenbeweging past hierbij?','Anteversie',['Retroversie','Lateroflexie','Rotatie'],'Anteversie bekken gaat samen met een vergrote lumbale lordose.');
+mc(2,'moeilijk','Waarom bevat de m. quadratus lumborum zoveel proprioreceptoren?','Hij stabiliseert en bewaakt de stand van de lumbale wervelkolom',['Hij levert veel kracht','Hij ligt oppervlakkig','Hij heeft geen insertie'],'Proprioreceptoren sturen bewegingen bij via het CZS.');
+mc(2,'moeilijk','Een patiënt kan de LWK niet meer zijwaarts buigen aan de linkerkant. Welke spier werkt dan onvoldoende unilateraal?','Linker m. quadratus lumborum',['Rechter m. rectus abdominis','Linker m. transversus abdominis','Rechter m. iliopsoas'],'Unilateraal: lateroflexie lumbaal naar dezelfde kant.');
+mc(2,'moeilijk','Bij de transversale en spinale systemen ligt de origo lager dan de insertie. Wat gebeurt er bij contractie?','De insertie beweegt naar de origo toe',['De origo beweegt naar de insertie toe','Er gebeurt niets','De spier verlengt'],'Het onderste bot is fixum.');
+mc(2,'moeilijk','Wat is punctum fixum en mobile bij elevatie van de schoudergordel door de m. trapezius pars descendens?','Fixum: hoofd en CWK. Mobile: schoudergordel',['Fixum: schoudergordel. Mobile: hoofd','Fixum: bekken. Mobile: romp','Beide fixum'],'De schoudergordel gaat omhoog.');
+mc(2,'moeilijk','Welke uitspraak over de erector spinae klopt?','Bilateraal extensie, unilateraal lateroflexie en laterorotatie',['Bilateraal lateroflexie, unilateraal extensie','Alleen rotatie','Alleen stabilisatie'],'Combinatie van twee- en eenzijdige werking.');
+mc(2,'moeilijk','Het lichaam bij uitademing: welke buikspier helpt actief mee door de buikdruk te verhogen?','M. transversus abdominis',['M. quadratus lumborum','M. erector spinae','M. spinalis'],'Transversus trekt de buik in.');
+op(2,'moeilijk','Welke spier is de rugstrekker? (Latijns, zonder m.)',['erector spinae'],'Erector spinae = rugstrekker.');
+
+// LES 3 makkelijk
+mc(3,'makkelijk','Welke botten vormen samen de schoudergordel?','Clavicula en scapula',['Sternum en humerus','Costa en vertebra','Femur en pelvis'],'Clavicula, scapula (en humerus voor het schoudergewricht).');
+mc(3,'makkelijk','Wat is de cavitas glenoidalis?','Kom van het schoudergewricht',['Schouderhoogte','Binnenrand van de scapula','Onderste punt van de scapula'],'De humeruskop past in de cavitas.');
+mc(3,'makkelijk','Welke beweging is protractie?','Schouder naar voren',['Schouder naar achteren','Schouder omhoog','Schouder omlaag'],'Retractie is naar achteren.');
+mc(3,'makkelijk','Welke beweging is elevatie?','Schouder omhoog',['Schouder omlaag','Schouder naar voren','Schouder naar achteren'],'Depressie is omlaag.');
+mc(3,'makkelijk','Hoeveel gewrichten heeft de romp-arm verbinding?','3',['2','4','5'],'AC, SC en art. humeri.');
+mc(3,'makkelijk','Welke botten articuleren in het AC-gewricht?','Acromion en clavicula',['Sternum en clavicula','Scapula en humerus','Costa en sternum'],'Acromioclaviculair.');
+mc(3,'makkelijk','Welke botten articuleren in het SC-gewricht?','Sternum en clavicula',['Acromion en clavicula','Scapula en humerus','Clavicula en rib'],'Sterno-claviculair.');
+mc(3,'makkelijk','Wat is de Nederlandse naam voor scapula?','Schouderblad',['Sleutelbeen','Borstbeen','Opperarmbeen'],'Scapula = schouderblad.');
+mc(3,'makkelijk','Welk type gewricht is het AC-gewricht?','Plat gewricht (art. plana)',['Zadelgewricht','Kogelgewricht','Scharniergewricht'],'Zeer vlakke gewrichtsvlakken.');
+mc(3,'makkelijk','Welke spier hoort bij de schoudergordel?','M. trapezius',['M. rectus abdominis','M. transversus abdominis','M. quadratus lumborum'],'Trapezius is een spier van de schoudergordel.');
+op(3,'makkelijk','Hoe heet het schouderhoogte-deel van de scapula? (Latijn)',['acromion'],'Het acromion vormt het AC-gewricht met de clavicula.');
+// LES 3 normaal
+mc(3,'normaal','Welk gewrichtstype is het SC-gewricht?','Zadelgewricht dat functioneel als kogelgewricht beweegt',['Plat gewricht','Scharniergewricht','Draaigewricht'],'Zadelvormig met bewegingen als een kogelgewricht.');
+mc(3,'normaal','Wat is de functie van de discus articularis in het SC-gewricht?','Incongruentie opheffen en grotere beweeglijkheid van de clavicula mogelijk maken',['Schokdemping van de wervelkolom','Stabiliseren van het AC-gewricht','Spieraanhechting'],'Bindweefselschijfje.');
+mc(3,'normaal','Welke bewegingen zijn mogelijk in het SC-gewricht?','Protractie, retractie, elevatie, depressie en rotatie',['Alleen elevatie','Alleen rotatie','Flexie en extensie van de elleboog'],'Het SC beweegt als een functioneel kogelgewricht.');
+mc(3,'normaal','Welke beweging hoort bij de AC-gewricht bij abductie van de arm?','Translaties en rotaties om de lengteas',['Grote flexie','Rotatie van 360 graden','Geen enkele beweging'],'AC beweegt mee, vooral boven 90 graden.');
+mc(3,'normaal','Welke functie hebben de ligamenten van het AC-gewricht?','Stabiliteit en meehelpen lasten dragen als de arm hangt',['Alleen beweeglijkheid vergroten','Bloedvoorziening','Spieraanhechting'],'Ze spannen aan bij een hangende arm.');
+mc(3,'normaal','Wat is de origo van de m. sternocleidomastoideus?','Sternum en clavicula',['Processus mastoideus','Crista iliaca','Acromion'],'Insertie: processus mastoideus.');
+mc(3,'normaal','Wat doet de SCM met het hoofd fixum?','Elevatie van de schoudergordel',['Retroflexie hoofd','Laterorotatie romp','Anteflexie romp'],'Hoofd fixum, schoudergordel mobile.');
+mc(3,'normaal','Wat doet de SCM unilateraal met het hoofd?','Lateroflexie naar de kant van de spier en laterorotatie naar de andere kant',['Laterorotatie naar dezelfde kant','Retroflexie','Anteflexie'],'Dit is de kopdraaier.');
+mc(3,'normaal','Welke twee gewrichten bewegen altijd samen?','AC en SC',['SC en art. humeri','AC en art. humeri','Alle drie onafhankelijk'],'AC en SC werken samen bij schouder- en armbewegingen.');
+op(3,'normaal','Wat is de Nederlandse naam voor m. sternocleidomastoideus? (kopdraaier of kopknikker)',['kopdraaier','kopknikker'],'Ook bekend als kopknikker.');
+// LES 3 moeilijk
+mc(3,'moeilijk','Je trekt je schouderbladen naar achteren om je borst te openen. Welke beweging van de scapula is dit?','Retractie',['Protractie','Elevatie','Depressie'],'Retractie = naar achteren.');
+mc(3,'moeilijk','Je hangt aan een rekstok. Welke structuur draagt dan het gewicht van schouder en arm mee in het AC-gewricht?','De ligamenten',['De discus articularis','De nucleus pulposus','De m. erector spinae'],'De ligamenten spannen dan aan.');
+mc(3,'moeilijk','Je strekt je arm boven 90 graden. Wat gebeurt er met het AC en SC?','Ze bewegen mee, met rotaties en translaties',['Alleen het schoudergewricht beweegt','Ze staan stil','Alleen het SC beweegt'],'AC en SC bewegen altijd samen.');
+mc(3,'moeilijk','Bij de SCM is de schoudergordel punctum fixum. Wat is het effect bij bilaterale contractie?','Retroflexie van het hoofd en de kin naar voren',['Elevatie van de schoudergordel','Lateroflexie naar links','Depressie van de schouder'],'Bilateraal en schoudergordel fixum: retroflexie hoofd.');
+mc(3,'moeilijk','Je draait je hoofd naar rechts met de linker SCM. Dit is...','Laterorotatie naar de tegenoverliggende zijde',['Laterorotatie naar dezelfde kant','Lateroflexie naar rechts','Retroflexie'],'SCM draait naar de tegenoverliggende zijde.');
+mc(3,'moeilijk','Welke beweging van de scapula past bij het omhoog tillen van de schouder?','Elevatie',['Depressie','Mediorotatie','Protractie'],'Elevatie = omhoog.');
+mc(3,'moeilijk','Waarom is het SC-gewricht zo beweeglijk ondanks het zadelvormige type?','Het beweegt als functioneel kogelgewricht en heeft een discus articularis',['Het heeft geen ligamenten','Het is een plat gewricht','Het is een scharniergewricht'],'Zadelvormig plus discus geeft veel beweeglijkheid.');
+mc(3,'moeilijk','Welke gewrichten dragen het meeste gewicht van arm en schouder?','Het AC-gewricht met zijn ligamenten',['Het SC-gewricht','Het schoudergewricht','De facetgewrichten'],'AC draagt het gewicht van schouder en arm.');
+mc(3,'moeilijk','Welke spieren van de schoudergordel moet je kennen voor de toets volgens het lesmateriaal?','Hun functies, maar origo en insertie worden niet gevraagd',['Alleen de origo en insertie','Alleen de namen','Alleen de proprioreceptoren'],'Origo en insertie komen niet in de toets.');
+op(3,'moeilijk','Welke spier trekt je schouderblad naar achteren (retractie)? Noem één, bv. m. rhomboideus (zonder m.)',['rhomboideus','rhomboideus major','rhomboideus minor','trapezius'],'Rhomboideus en trapezius bewegen de scapula naar achteren.');
+
+// ---------- HELPERS ----------
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// ---------- NAV ----------
+function show(v){['leren','kaarten','toets'].forEach(i=>$('#'+i).classList.toggle('hide',i!==v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));store.set('v',v)}
+$$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+// ---------- LEREN ----------
+$('#leren').innerHTML=STOF.map((l,i)=>`<details ${i==0?'open':''}><summary>${esc(l.t)}</summary>${l.s.map(([h,ps])=>`<h3>${esc(h)}</h3><ul>${ps.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`).join('')}</details>`).join('');
+
+// ---------- KAARTEN ----------
+let deck=[],ci=0,flip=false;
+function buildDeck(){const l=+$('#fl').value;deck=sh(KAART.filter(k=>!l||k[0]===l));ci=0;flip=false;drawCard()}
+function drawCard(){const k=deck[ci],d=+$('#fd').value;const f=d?k[2]:k[1],b=d?k[1]:k[2];$('#fc').textContent=flip?b:f;$('#fc').style.color=flip?'var(--ac)':'';$('#fn').textContent=`${ci+1} van ${deck.length}. Klik op de kaart om om te draaien.`}
+$('#fc').onclick=()=>{flip=!flip;drawCard()};
+$('#fx').onclick=()=>{ci=(ci+1)%deck.length;flip=false;drawCard()};
+$('#fp').onclick=()=>{ci=(ci-1+deck.length)%deck.length;flip=false;drawCard()};
+$('#fs').onclick=buildDeck;$('#fl').onchange=buildDeck;$('#fd').onchange=buildDeck;
+buildDeck();
+
+// ---------- TOETS ----------
+let set=[];
+const sel=()=>({les:$$('input[name=les]:checked').map(i=>+i.value),niv:$('input[name=niv]:checked').value,n:+$('#aant').value});
+function pool(){const s=sel();return V.filter(q=>s.les.includes(q.l)&&(s.niv==='gemengd'||q.n===s.niv))}
+function upd(){const p=pool();$('#pool').textContent=`${p.length} vragen beschikbaar met deze keuze.`;$('#start').disabled=!p.length}
+$$('#setup input,#setup select').forEach(e=>e.onchange=upd);upd();
+
+function start(list){
+  set=sh(list).map(q=>q.t==='mc'?{...q,opts:sh([q.a,...q.w])}:{...q});
+  $('#setup').classList.add('hide');$('#test').classList.remove('hide');
+  $('#test').innerHTML=`<div class="card"><b>${set.length} vragen.</b> Beantwoord alles en klik onderaan op Nakijken.</div>`+
+  set.map((q,i)=>`<div class="q" id="q${i}"><div class="tag">Vraag ${i+1}. Les ${q.l}. ${q.n}</div><p>${esc(q.q)}</p>`+
+   (q.t==='mc'?q.opts.map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}">${esc(o)}</label>`).join(''):`<input type="text" id="t${i}" placeholder="Typ je antwoord" autocomplete="off">`)+
+   `<div class="ex hide" id="e${i}"></div></div>`).join('')+
+  `<button class="pri" id="chk">Nakijken</button>`;
+  $('#chk').onclick=check;window.scrollTo(0,0);
+}
+function check(){
+  let ok=0,wrong=[];
+  set.forEach((q,i)=>{
+    let good=false;const ex=$('#e'+i);
+    if(q.t==='mc'){
+      const c=document.querySelector(`input[name=r${i}]:checked`);
+      $$(`#q${i} .opt`).forEach((lab,j)=>{lab.querySelector('input').disabled=true;if(q.opts[j]===q.a)lab.classList.add('ok');else if(c&&+c.value===j)lab.classList.add('no')});
+      good=!!c&&q.opts[+c.value]===q.a;
+      ex.innerHTML=(good?'Goed. ':'Fout. ')+esc(q.e);
+    }else{
+      const inp=$('#t'+i);inp.disabled=true;const v=nz(inp.value);
+      good=q.a.some(a=>nz(a)===v);
+      inp.style.borderColor=good?'var(--ok)':'var(--no)';
+      ex.innerHTML=(good?'Goed. ':'Fout. ')+'Antwoord: '+esc(q.a[0])+'. '+esc(q.e);
+    }
+    ex.classList.remove('hide');if(good)ok++;else wrong.push(q);
+  });
+  const pct=Math.round(ok/set.length*100),cijfer=Math.max(1,Math.round((1+9*ok/set.length)*10)/10);
+  const h=`<div class="card"><div class="res">${ok} van ${set.length} goed (${pct}%). Cijfer ${cijfer.toString().replace('.',',')}</div><div class="bar" style="margin:10px 0"><i style="width:${pct}%"></i></div>
+  <button class="pri" id="again">Nieuwe toets</button> <button id="redo" ${wrong.length?'':'disabled'}>Fouten opnieuw (${wrong.length})</button></div>`;
+  $('#chk').remove();$('#test').insertAdjacentHTML('afterbegin',h);
+  $('#again').onclick=()=>{$('#test').classList.add('hide');$('#setup').classList.remove('hide');window.scrollTo(0,0)};
+  $('#redo').onclick=()=>start(wrong);
+  const hist=JSON.parse(store.get('hist')||'[]');hist.push({d:Date.now(),ok,n:set.length});store.set('hist',JSON.stringify(hist.slice(-30)));
+  window.scrollTo(0,0);
+}
+$('#start').onclick=()=>{const p=pool();start(sh(p).slice(0,sel().n))};
+show(store.get('v')||'leren');
+</script>
+</body>
+</html>
