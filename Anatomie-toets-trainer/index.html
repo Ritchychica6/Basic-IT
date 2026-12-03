@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anatomie Toettrainer</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5b6570;--bd:#dde1e6;--ac:#0b6bcb;--acx:#fff;--ok:#1a7f37;--okb:#e6f4ea;--no:#c62828;--nob:#fdeaea}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171b;--card:#1d2127;--tx:#e8eaed;--mu:#9aa4af;--bd:#2f353d;--ac:#5aa5f0;--acx:#0b1520;--ok:#5ccf7c;--okb:#16301f;--no:#ff8a80;--nob:#3a1b1b}}
+:root{color-scheme:light;--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#000;--ac:#000;--acx:#fff;--ok:#000;--okb:#e6e6e6;--no:#000;--nob:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+body{margin:0;filter:grayscale(1);background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
 .w{max-width:820px;margin:0 auto;padding:16px}
 h1{font-size:1.5rem;margin:8px 0 4px}h2{font-size:1.2rem;margin:0 0 8px}
 .mu{color:var(--mu)}
@@ -31,8 +30,8 @@ legend{font-weight:600;margin-bottom:4px}
 .q p{margin:4px 0 10px;font-weight:600}
 .opt{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
 .opt input{margin-right:8px}
-.opt.ok{background:var(--okb);border-color:var(--ok)}
-.opt.no{background:var(--nob);border-color:var(--no)}
+.opt.ok{background:#000;color:#fff;font-weight:700}.opt.ok::before{content:'\2713  '}
+.opt.no{border:2px dashed #000;text-decoration:line-through}.opt.no::before{content:'\2717  '}
 input[type=text]{font:inherit;width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
 .ex{margin-top:8px;font-size:.92rem;color:var(--mu)}
 .res{font-size:1.3rem;font-weight:700}
@@ -45,12 +44,14 @@ input[type=text]{font:inherit;width:100%;padding:9px;border:1px solid var(--bd);
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:9;padding:12px;flex-direction:column;gap:8px}
 #lb.hide{display:none}
 #lb img{max-width:100%;max-height:85vh;background:#fff;border-radius:6px}#lb span{color:#fff}
+.qimg{display:block;max-width:100%;max-height:520px;margin:6px auto 12px;border:1px solid #000;background:#fff}
+.opt{background:#fff;color:#000}.opt:disabled{opacity:1}.opt.ok:disabled{color:#fff}
 </style>
 </head>
 <body>
 <div class="w">
 <h1>Anatomie Toettrainer</h1>
-<div class="mu">Periode 2, les 1 t/m 3. Romp, wervelkolom, rugspieren, buikspieren en schoudergordel. Niveau MBO 4.</div>
+<div class="mu">Periode 2, les 1 t/m 3. Romp, wervelkolom, rugspieren, buikspieren en schoudergordel. Niveau MBO 4. Zwart wit, zoals de toets.</div>
 <nav id="nav">
 <button data-v="leren" class="on">Leren</button>
 <button data-v="kaarten">Kaarten</button>
@@ -150,6 +151,7 @@ const KAART=[
 // op(les,niveau,vraag,[geaccepteerde antwoorden],uitleg)
 const V=[];
 const mc=(l,n,q,a,w,e)=>V.push({l,n,q,a,w,e,t:'mc'});
+const imq=(l,n,img,q,a,w,e)=>V.push({l,n,q,a,w,e,img:'img/'+img+'.jpg',t:'mc'});
 
 // LES 1 makkelijk
 mc(1,'makkelijk','Hoeveel beenderen heeft het axiale skelet?','80',['126','206','34'],'Axiaal 80, appendiculair 126.');
@@ -263,6 +265,58 @@ mc(3,'moeilijk','Welke gewrichten dragen het meeste gewicht van arm en schouder?
 mc(3,'moeilijk','Welke spieren van de schoudergordel moet je kennen voor de toets volgens het lesmateriaal?','Hun functies, maar origo en insertie worden niet gevraagd',['Alleen de origo en insertie','Alleen de namen','Alleen de proprioreceptoren'],'Origo en insertie komen niet in de toets.');
 mc(3,'moeilijk','Welke spier trekt het schouderblad naar achteren (retractie)?','M. rhomboideus',['M. serratus anterior','M. sternocleidomastoideus','M. deltoideus'],'Rhomboideus en trapezius bewegen de scapula naar achteren. De serratus anterior gaat naar voren (protractie).');
 
+
+// ---------- VRAGEN MET PLAATJES (letters en cijfers staan op het plaatje) ----------
+imq(1,'makkelijk','q-thorax','Welk bot wijst letter A aan?','Clavicula (sleutelbeen)',['Sternum (borstbeen)','Costa (rib)','Scapula (schouderblad)'],'A wijst naar de clavicula.');
+imq(1,'makkelijk','q-thorax','Welk bot wijst letter B aan?','Sternum (borstbeen)',['Clavicula (sleutelbeen)','Costa (rib)','Thoracale vertebra (borstwervel)'],'B wijst naar het sternum.');
+imq(1,'makkelijk','q-thorax','Welk bot wijst letter C aan?','Costa (rib)',['Sternum (borstbeen)','Scapula (schouderblad)','Clavicula (sleutelbeen)'],'C wijst naar een rib.');
+imq(1,'normaal','q-thorax','Welk bot wijst letter d aan (achterzijde)?','Scapula (schouderblad)',['Clavicula (sleutelbeen)','Sternum (borstbeen)','Costa (rib)'],'d wijst naar de scapula.');
+imq(1,'normaal','q-thorax','Welk bot wijst letter e aan (achterzijde)?','Thoracale vertebra (borstwervel)',['Scapula (schouderblad)','Sternum (borstbeen)','Costa (rib)'],'e wijst naar de borstwervels.');
+imq(1,'moeilijk','q-thorax','Het schouderblad zit aan de achterzijde. Welk bot van de thorax ligt aan de voorzijde in het midden en heeft de letter B?','Sternum (borstbeen)',['Clavicula (sleutelbeen)','Thoracale vertebra (borstwervel)','Scapula (schouderblad)'],'Het sternum ligt voor in het midden. De ware ribben (1 t/m 7) zitten er direct aan vast.');
+imq(1,'makkelijk','q-wervelkolom','Welk deel van de wervelkolom wijst letter A aan?','Cervicale wervels (hals)',['Thoracale wervels (borst)','Lumbale wervels (lende)','Os sacrum (heiligbeen)'],'A zijn de 7 halswervels.');
+imq(1,'makkelijk','q-wervelkolom','Welk deel van de wervelkolom wijst letter C aan?','Lumbale wervels (lende)',['Cervicale wervels (hals)','Thoracale wervels (borst)','Os coccygis (stuitbeen)'],'C zijn de 5 lendenwervels.');
+imq(1,'normaal','q-wervelkolom','Welk deel wijst letter B aan en hoeveel wervels heeft dit deel?','Thoracale wervels, 12',['Thoracale wervels, 7','Lumbale wervels, 12','Cervicale wervels, 12'],'B zijn de 12 borstwervels. Dit deel is het minst beweeglijk.');
+imq(1,'normaal','q-wervelkolom','Welk deel wijst letter D aan?','Os sacrum (heiligbeen)',['Os coccygis (stuitbeen)','Lumbale wervels','Thoracale wervels'],'D is het os sacrum. Deze wervels bewegen niet en groeien aan elkaar.');
+imq(1,'normaal','q-wervelkolom','Welk deel wijst letter E aan?','Os coccygis (stuitbeen)',['Os sacrum (heiligbeen)','Lumbale wervels','Cervicale wervels'],'E is het stuitbeen.');
+imq(1,'moeilijk','q-wervelkolom','Welk deel van de wervelkolom, aangegeven met een letter, is het meest beweeglijk en heeft het kleinste wervellichaam?','A, de cervicale wervels',['B, de thoracale wervels','C, de lumbale wervels','D, het os sacrum'],'De halswervelkolom is het meest beweeglijk. De wervellichamen zijn daar klein.');
+imq(1,'moeilijk','q-wervelkolom','Welke twee delen, aangegeven met letters, bewegen niet of nauwelijks en groeien aan elkaar?','D en E',['A en B','B en C','C en D'],'Het sacrum en het os coccygis. De sacrale wervels groeien aan elkaar.');
+imq(1,'makkelijk','q-wervel','Wat wijst cijfer 1 aan?','Corpus vertebrae (wervellichaam)',['Foramen vertebrale (wervelgat)','Arcus vertebrae (wervelboog)','Processus spinosus'],'1 is het wervellichaam.');
+imq(1,'makkelijk','q-wervel','Wat wijst cijfer 6 aan?','Processus spinosus (doornuitsteeksel)',['Processus transversus (dwarsuitsteeksel)','Corpus vertebrae','Foramen vertebrale'],'6 is het doornuitsteeksel.');
+imq(1,'normaal','q-wervel','Wat wijst cijfer 2 aan?','Foramen vertebrale (wervelgat)',['Corpus vertebrae (wervellichaam)','Arcus vertebrae (wervelboog)','Processus articularis'],'Door het wervelgat loopt het ruggenmerg.');
+imq(1,'normaal','q-wervel','Wat wijst cijfer 4 aan?','Processus transversus (dwarsuitsteeksel)',['Processus spinosus (doornuitsteeksel)','Processus articularis (gewrichtsvlakje)','Arcus vertebrae (wervelboog)'],'4 is het dwarsuitsteeksel.');
+imq(1,'moeilijk','q-wervel','Wat wijst cijfer 5 aan en waarvoor dient dit onderdeel bij de borstwervel?','Processus articularis, gewrichtsvlakje voor de verbinding met andere wervels',['Processus spinosus, aanhechting van de ribben','Corpus vertebrae, doorgang van het ruggenmerg','Arcus vertebrae, schokdemping'],'5 is het gewrichtsvlakje (processus articularis). De borstwervels hebben daarnaast 4 extra gewrichtsvlakjes voor de ribben.');
+imq(1,'moeilijk','q-wervel','Welk onderdeel (cijfer) vormt samen met het wervellichaam de ring waar het ruggenmerg doorheen loopt?','3, arcus vertebrae (wervelboog)',['6, processus spinosus','4, processus transversus','5, processus articularis'],'Wervellichaam en wervelboog omsluiten het wervelgat.');
+
+imq(3,'makkelijk','q-schoudergordel','Welk bot wijst letter A aan?','Clavicula',['Scapula','Humerus','Sternum'],'A is de clavicula (sleutelbeen).');
+imq(3,'makkelijk','q-schoudergordel','Welk bot wijst letter D aan?','Sternum',['Clavicula','Scapula','Humerus'],'D is het sternum (borstbeen).');
+imq(3,'makkelijk','q-schoudergordel','Welk bot wijst letter C aan?','Humerus',['Scapula','Clavicula','Sternum'],'C is het opperarmbeen.');
+imq(3,'normaal','q-schoudergordel','Welk bot wijst letter B aan?','Scapula',['Clavicula','Humerus','Sternum'],'B is de scapula (schouderblad).');
+imq(3,'moeilijk','q-schoudergordel','Welke twee botten, aangegeven met letters, vormen het SC-gewricht?','A en D',['A en B','B en C','C en D'],'SC-gewricht: clavicula (A) en sternum (D).');
+imq(3,'moeilijk','q-schoudergordel','Welk bot (letter) vormt samen met de clavicula het AC-gewricht via het acromion?','B',['C','D','A'],'Het acromion zit aan de scapula (B).');
+
+imq(3,'makkelijk','q-scapula','Wat wijst letter A aan?','Acromion',['Cavitas glenoidalis','Spina scapulae','Angulus inferior'],'A is het acromion.');
+imq(3,'makkelijk','q-scapula','Wat wijst letter B aan?','Cavitas glenoidalis (kom van het schoudergewricht)',['Acromion','Processus coracoideus','Margo medialis'],'B is de gewrichtskom van het schouderblad.');
+imq(3,'makkelijk','q-scapula','Wat wijst letter H aan?','Angulus inferior',['Angulus superior','Acromion','Margo lateralis'],'H is de onderste punt van het schouderblad.');
+imq(3,'normaal','q-scapula','Wat wijst letter C aan?','Margo lateralis',['Margo medialis','Angulus inferior','Spina scapulae'],'C is de buitenrand van het schouderblad.');
+imq(3,'normaal','q-scapula','Wat wijst letter D aan?','Margo medialis',['Margo lateralis','Angulus superior','Processus coracoideus'],'D is de binnenrand van het schouderblad.');
+imq(3,'normaal','q-scapula','Wat wijst letter E aan?','Processus coracoideus',['Acromion','Spina scapulae','Angulus inferior'],'E is het hoekige uitsteeksel aan de voorzijde.');
+imq(3,'moeilijk','q-scapula','Wat wijst letter F aan op de dorsale zijde?','Spina scapulae',['Processus coracoideus','Acromion','Margo medialis'],'F is de schouderbladkam. Het acromion is het uiteinde ervan.');
+imq(3,'moeilijk','q-scapula','Wat wijst letter G aan op de dorsale zijde?','Angulus superior',['Angulus inferior','Acromion','Margo lateralis'],'G is de bovenste punt van het schouderblad.');
+imq(3,'moeilijk','q-scapula','Welke letter wijst de plaats aan waar de humeruskop in het schouderblad past?','B',['A','D','H'],'De humeruskop past in de cavitas glenoidalis (B).');
+
+imq(3,'makkelijk','q-scapulabew','Welke beweging van de scapula is letter D (pijl omlaag)?','Depressie',['Elevatie','Protractie','Retractie'],'Depressie is omlaag.');
+imq(3,'makkelijk','q-scapulabew','Welke beweging van de scapula is letter C (pijl omhoog)?','Elevatie',['Depressie','Protractie','Mediorotatie'],'Elevatie is omhoog.');
+imq(3,'normaal','q-scapulabew','Welke beweging van de scapula is letter B?','Protractie',['Retractie','Elevatie','Laterorotatie'],'Protractie is naar voren (weg van de wervelkolom).');
+imq(3,'normaal','q-scapulabew','Welke beweging van de scapula is letter A?','Retractie',['Protractie','Depressie','Mediorotatie'],'Retractie is naar achteren (naar de wervelkolom toe).');
+imq(3,'moeilijk','q-scapulabew','Welke twee letters zijn rotaties van de scapula?','E en F',['A en B','C en D','B en D'],'E is mediorotatie en F laterorotatie.');
+imq(3,'moeilijk','q-scapulabew','Welke beweging is letter F?','Laterorotatie',['Mediorotatie','Protractie','Elevatie'],'E is mediorotatie. F is laterorotatie.');
+
+imq(3,'makkelijk','q-gewrichten','Welk gewricht wijst cijfer 2 aan?','SC-gewricht (art. sternoclavicularis)',['AC-gewricht (art. acromioclavicularis)','Art. humeri','Facetgewricht'],'2 is het gewricht tussen sternum en clavicula.');
+imq(3,'normaal','q-gewrichten','Welk gewricht wijst cijfer 1 aan?','AC-gewricht (art. acromioclavicularis)',['SC-gewricht (art. sternoclavicularis)','Art. humeri','Heupgewricht'],'1 is het gewricht tussen acromion en clavicula.');
+imq(3,'normaal','q-gewrichten','Welk gewricht wijst cijfer 3 aan?','Art. humeri (schoudergewricht)',['AC-gewricht','SC-gewricht','Elleboog'],'3 is het schoudergewricht.');
+imq(3,'moeilijk','q-gewrichten','Welk gewricht (cijfer) heeft een discus articularis en beweegt als functioneel kogelgewricht?','2, het SC-gewricht',['1, het AC-gewricht','3, art. humeri','1, het SC-gewricht'],'Het zadelvormige SC-gewricht beweegt als kogelgewricht en heeft een discus articularis.');
+imq(3,'moeilijk','q-gewrichten','Welk gewricht (cijfer) is een plat gewricht (art. plana) dat door sterke ligamenten op zijn plaats blijft?','1, het AC-gewricht',['2, het SC-gewricht','3, art. humeri','3, het SC-gewricht'],'Het AC-gewricht is vlak en minder beweeglijk.');
+
 // ---------- HELPERS ----------
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -300,7 +354,7 @@ function start(list){
   set=sh(list).map(q=>({...q,opts:sh([q.a,...q.w]),done:false,good:false}));
   $('#setup').classList.add('hide');$('#test').classList.remove('hide');
   $('#test').innerHTML=`<div class="card"><b id="prog"></b><div class="bar" style="margin-top:8px"><i id="pb" style="width:0"></i></div><div class="mu">Kies een antwoord. Je ziet direct of het goed of fout is.</div></div>`+
-  set.map((q,i)=>`<div class="q" id="q${i}"><div class="tag">Vraag ${i+1}. Les ${q.l}. ${q.n}</div><p>${esc(q.q)}</p>`+
+  set.map((q,i)=>`<div class="q" id="q${i}"><div class="tag">Vraag ${i+1}. Les ${q.l}. ${q.n}</div><p>${esc(q.q)}</p>${q.img?`<img class="qimg" src="${q.img}" alt="Afbeelding bij de vraag">`:''}`+
    q.opts.map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')+
    `<div class="ex hide" id="e${i}"></div></div>`).join('')+`<div id="fin"></div>`;
   $$('#test .opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i,+b.dataset.j));
