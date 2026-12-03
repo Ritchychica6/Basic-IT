@@ -56,6 +56,7 @@ input[type=text]{font:inherit;width:100%;padding:9px;border:1px solid var(--bd);
 <button data-v="leren" class="on">Leren</button>
 <button data-v="kaarten">Kaarten</button>
 <button data-v="toets">Toets maken</button>
+<button data-v="voortgang">Voortgang</button>
 </nav>
 
 <section id="leren"></section>
@@ -71,6 +72,8 @@ input[type=text]{font:inherit;width:100%;padding:9px;border:1px solid var(--bd);
 <div class="mu" id="fn" style="text-align:center"></div>
 <nav style="justify-content:center"><button id="fp">Vorige</button><button id="fs">Schudden</button><button id="fx" class="pri">Volgende</button></nav>
 </section>
+
+<section id="voortgang" class="hide"></section>
 
 <section id="toets" class="hide">
 <div id="setup" class="card">
@@ -325,7 +328,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 // ---------- NAV ----------
-function show(v){['leren','kaarten','toets'].forEach(i=>$('#'+i).classList.toggle('hide',i!==v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));store.set('v',v)}
+function show(v){['leren','kaarten','toets','voortgang'].forEach(i=>$('#'+i).classList.toggle('hide',i!==v));if(v==='voortgang')drawProg();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));store.set('v',v)}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 
 // ---------- LEREN ----------
@@ -366,7 +369,7 @@ function answer(i,j){
   $$(`#q${i} .opt`).forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.a)b.classList.add('ok');else if(k===j)b.classList.add('no')});
   const ex=$('#e'+i);ex.classList.remove('hide');
   ex.innerHTML=q.good?`<b style="color:var(--ok)">Goed.</b> ${esc(q.e)}`:`<b style="color:var(--no)">Fout.</b> Het goede antwoord is: <b>${esc(q.a)}</b>. ${esc(q.e)}`;
-  prog();
+  rec(q);prog();
   if(set.every(x=>x.done))finish();
 }
 function finish(){
@@ -380,6 +383,47 @@ function finish(){
   $('#fin').scrollIntoView({behavior:'smooth'});
 }
 $('#start').onclick=()=>{const p=pool();start(sh(p).slice(0,sel().n))};
+
+// ---------- VOORTGANG ----------
+function rec(q){
+  let s;try{s=JSON.parse(store.get('stats')||'{}')}catch(e){s={}}
+  const r=s[q.q]||(s[q.q]={l:q.l,n:q.n,ok:0,t:0,last:[]});
+  r.t++;if(q.good)r.ok++;r.last=[...r.last,q.good?1:0].slice(-3);
+  store.set('stats',JSON.stringify(s));
+}
+function drawProg(){
+  let s;try{s=JSON.parse(store.get('stats')||'{}')}catch(e){s={}}
+  const rows=Object.entries(s);const el=$('#voortgang');
+  if(!rows.length){el.innerHTML='<div class="card">Je hebt nog geen vragen beantwoord. Maak eerst een toets. Hier zie je daarna hoe het gaat en waar je moet oefenen.</div>';return}
+  const pc=(a,b)=>b?Math.round(a/b*100):null;
+  const grp=(fn)=>{const g={};rows.forEach(([q,r])=>{const k=fn(r);(g[k]=g[k]||{ok:0,t:0});g[k].ok+=r.ok;g[k].t+=r.t});return g};
+  const tot=rows.reduce((a,[q,r])=>({ok:a.ok+r.ok,t:a.t+r.t}),{ok:0,t:0});
+  const byL=grp(r=>'Les '+r.l),byN=grp(r=>r.n);
+  const line=(k,g)=>`<tr><td>${k}</td><td>${g.t}</td><td><b>${pc(g.ok,g.t)}%</b></td></tr>`;
+  const tab=(g,order)=>`<table style="width:100%;border-collapse:collapse"><tr class="mu"><td>Onderdeel</td><td>Antwoorden</td><td>Goed</td></tr>${order.filter(k=>g[k]).map(k=>line(k,g[k])).join('')}</table>`;
+  const p=pc(tot.ok,tot.t);
+  const recent=rows.filter(([q,r])=>r.last.length).map(([q,r])=>r.last.slice(-1)[0]);
+  // laatste uitslag per vraag
+  const wrong=rows.filter(([q,r])=>r.last.slice(-1)[0]===0).sort((a,b)=>(b[1].t-b[1].ok)-(a[1].t-a[1].ok));
+  const hard=byN.moeilijk?pc(byN.moeilijk.ok,byN.moeilijk.t):null,mid=byN.normaal?pc(byN.normaal.ok,byN.normaal.t):null;
+  const weakL=Object.entries(byL).filter(([k,g])=>g.t>=5&&pc(g.ok,g.t)<70).map(([k])=>k);
+  let c;
+  if(tot.t<30)c=`Je beantwoordde pas ${tot.t} vragen. Dat is te weinig voor een goed beeld. Maak eerst minimaal 30 vragen.`;
+  else if(p>=80&&hard!==null&&hard>=70&&!weakL.length)c=`Je weet het goed. Je haalt ${p}% en ook de moeilijke vragen gaan goed (${hard}%). Doe nog een gemengde toets met alle lessen vlak voor de toets.`;
+  else if(p>=70&&!weakL.length)c=`Je zit bijna op niveau met ${p}% goed. Oefen nog op niveau moeilijk${hard!==null?` (nu ${hard}%)`:''} en herhaal de vragen die je fout had.`;
+  else c=`Je moet nog oefenen. Je haalt ${p}% goed.${weakL.length?' Zwakste onderdelen: '+weakL.join(', ')+'.':''} Lees eerst de stof onder Leren, doe de kaarten en maak daarna een toets op niveau makkelijk of normaal.`;
+  const advies=[];
+  weakL.forEach(k=>advies.push(`${k}: minder dan 70% goed. Herhaal deze les.`));
+  if(mid!==null&&mid<70)advies.push(`Niveau normaal is zwak (${mid}%). Oefen functies en verbanden.`);
+  if(hard!==null&&hard<60)advies.push(`Niveau moeilijk is zwak (${hard}%). Oefen casussen en plaatjes.`);
+  el.innerHTML=`<div class="card"><h2>Conclusie</h2><div class="res">${p}% goed (${tot.ok} van ${tot.t} antwoorden)</div><div class="bar" style="margin:10px 0"><i style="width:${p}%"></i></div><p>${c}</p>${advies.length?'<ul>'+advies.map(a=>`<li>${esc(a)}</li>`).join('')+'</ul>':''}</div>
+  <div class="row"><div class="card"><h2>Per les</h2>${tab(byL,['Les 1','Les 2','Les 3'])}</div><div class="card"><h2>Per niveau</h2>${tab(byN,['makkelijk','normaal','moeilijk'])}</div></div>
+  <div class="card"><h2>Vragen die je nog fout had (${wrong.length})</h2>${wrong.length?`<ul>${wrong.slice(0,15).map(([q,r])=>`<li>Les ${r.l}, ${r.n}: ${esc(q)}</li>`).join('')}</ul>`:'<div class="mu">Geen. Je laatste antwoord op elke vraag was goed.</div>'}
+  ${wrong.length?'<button class="pri" id="wr">Oefen deze vragen</button>':''}</div>
+  <button id="rs">Wis mijn voortgang</button>`;
+  if(wrong.length)$('#wr').onclick=()=>{const keys=new Set(wrong.map(w=>w[0]));show('toets');start(V.filter(q=>keys.has(q.q)))};
+  $('#rs').onclick=()=>{if(confirm('Alle voortgang wissen?')){store.set('stats','{}');store.set('hist','[]');drawProg()}};
+}
 show(store.get('v')||'leren');
 </script>
 </body>
